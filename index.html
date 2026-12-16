@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060208">
+  <title>Foryou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Arial, "Noto Sans Thai", sans-serif;
+      background: #060208;
+      color: #fff1f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(116, 14, 53, .24), transparent 48%),
+        #060208;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: 0;
+      inset: -4%;
+      background-image: url("https://cdn.svgator.com/images/2022/06/use-svg-as-background-image-particle-strokes.svg");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      content: "";
+      opacity: .24;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 100vh;
+      grid-template-rows: auto 1fr auto;
+      justify-items: center;
+      padding: clamp(18px, 4vw, 36px) 20px 24px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: #ffe4ec;
+      font-family: "Great Vibes", "Brush Script MT", cursive;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 400;
+      letter-spacing: .035em;
+      line-height: 1.1;
+      text-shadow: 0 0 12px rgba(255, 91, 145, .8), 0 0 30px rgba(255, 91, 145, .38);
+    }
+
+    .art {
+      position: relative;
+      display: grid;
+      width: min(92vw, 760px);
+      align-self: center;
+      aspect-ratio: 1;
+      max-height: calc(100vh - 150px);
+      place-items: center;
+      isolation: isolate;
+    }
+
+    canvas {
+      display: block;
+      position: absolute;
+      top: 24%;
+      left: 24%;
+      z-index: 1;
+      width: 52%;
+      height: 52%;
+    }
+
+    .message {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 50%;
+      width: 55%;
+      transform: translate(-50%, -40%);
+      color: #fff4f7;
+      font-size: clamp(1rem, 3.5vw, 1.55rem);
+      line-height: 1.7;
+      text-shadow: 0 0 12px #fa4b81, 0 0 28px rgba(250, 75, 129, .75);
+      pointer-events: none;
+    }
+
+    .photo-card {
+      position: absolute;
+      z-index: 2;
+      width: clamp(58px, 15vw, 100px);
+      margin: 0;
+      padding: 4px 4px 18px;
+      border: 1px solid rgba(255, 222, 233, .9);
+      background: linear-gradient(145deg, #fffafd, #f8e8ef);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .38), 0 0 22px rgba(255, 139, 179, .3);
+      animation: photo-float 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .photo-card::before {
+      position: absolute;
+      z-index: -1;
+      inset: -4px;
+      border: 1px solid rgba(255, 166, 194, .48);
+      content: "";
+      filter: drop-shadow(0 0 5px rgba(255, 126, 170, .42));
+    }
+
+    .photo-card::after {
+      position: absolute;
+      top: -11px;
+      right: -9px;
+      color: #ffc0d2;
+      content: "✦";
+      font-size: 15px;
+      text-shadow: 0 0 9px rgba(255, 126, 170, .9);
+      animation: sparkle 2.4s ease-in-out infinite;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .photo-card figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      left: 0;
+      color: #9c5870;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .photo-card--one {
+      top: 1%;
+      left: 3%;
+      transform: rotate(-8deg);
+    }
+
+    .photo-card--two {
+      top: 1%;
+      right: 3%;
+      transform: rotate(7deg);
+      animation-delay: -2.7s;
+    }
+
+    .photo-card--three {
+      top: 43%;
+      left: 1%;
+      transform: rotate(-6deg);
+      animation-delay: -1.4s;
+    }
+
+    .photo-card--four {
+      top: 43%;
+      right: 1%;
+      transform: rotate(6deg);
+      animation-delay: -3.8s;
+    }
+
+    .photo-card--five {
+      bottom: 1%;
+      left: 50%;
+      width: clamp(46px, 11vw, 78px);
+      transform: translateX(-50%) rotate(-3deg);
+      animation-delay: -2.1s;
+    }
+
+    @keyframes photo-float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -9px; }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: .48; scale: .8; }
+      50% { opacity: 1; scale: 1.15; }
+    }
+
+    .message span {
+      display: block;
+      color: #ffc2d2;
+      font-size: .72em;
+      letter-spacing: .12em;
+    }
+
+    .favorite-note {
+      position: absolute;
+      z-index: 3;
+      bottom: 8%;
+      left: 50%;
+      width: 90%;
+      margin: 0;
+      transform: translateX(-50%);
+      color: #ffe4ec;
+      font-family: "Great Vibes", "Brush Script MT", cursive;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      text-shadow: 0 0 12px rgba(255, 91, 145, .75);
+      pointer-events: none;
+    }
+
+    footer {
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      color: #c9aeb8;
+      font-size: .9rem;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 153, 183, .6);
+      border-radius: 999px;
+      padding: 10px 20px;
+      background: rgba(91, 17, 47, .55);
+      color: #fff0f4;
+      font: inherit;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: rgba(143, 28, 69, .72);
+    }
+
+    button:focus-visible {
+      outline: 2px solid #ffc2d2;
+      outline-offset: 3px;
+    }
+
+    .music-hint {
+      color: #c9aeb8;
+      font-size: .85em;
+    }
+
+    @media (max-height: 620px) {
+      main { padding-block: 12px; }
+      .art { max-height: calc(100vh - 110px); }
+      footer { gap: 6px; font-size: .8rem; }
+      button { padding: 7px 16px; }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        min-height: 100svh;
+        padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
+      }
+
+      footer { gap: 5px; }
+
+      .photo-card {
+        padding: 5px 5px 19px;
+      }
+
+      .photo-card figcaption { bottom: 3px; font-size: 11px; }
+
+      button {
+        min-height: 48px;
+        padding: 11px 22px;
+        font-size: .95rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-card { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>For You
+      <br>
+      <br><p class="favorite-note">You’re my favorite person</p>
+    </h1>
+    <section class="art" aria-label="หัวใจที่ประกอบขึ้นจากข้อความบอกรัก">
+      <canvas id="heart" aria-hidden="true"></canvas>
+      <figure class="photo-card photo-card--one">
+        <img src="รูป/foryou-photo-1.jpg" alt="ภาพถ่ายความทรงจำรูปที่หนึ่ง">
+        <figcaption>♡</figcaption>
+      </figure>
+      <figure class="photo-card photo-card--two">
+        <img src="รูป/foryou-photo-2.jpg" alt="ภาพถ่ายความทรงจำรูปที่สอง">
+        <figcaption>♡</figcaption>
+      </figure>
+      <figure class="photo-card photo-card--three">
+        <img src="รูป/foryou-photo-3.jpg" alt="ภาพถ่ายความทรงจำรูปที่สาม">
+        <figcaption>♡</figcaption>
+      </figure>
+      <figure class="photo-card photo-card--four">
+        <img src="รูป/foryou-photo-4.jpg" alt="ภาพถ่ายความทรงจำรูปที่สี่">
+        <figcaption>♡</figcaption>
+      </figure>
+      <!-- <figure class="photo-card photo-card--five">
+        <img src="รูป/foryou-photo-5.jpg" alt="ภาพถ่ายความทรงจำรูปที่ห้า">
+        <figcaption>♡</figcaption>
+      </figure> -->
+      <div class="message">เค้ารักเธอนะ<span></span></div>
+      <p class="favorite-note">ขอโทษที่งอแงใส่บ่อยๆ <br>อยู่กับเค้าไปนานๆนะ</p>
+    </section>
+    <footer>
+      <!-- <span>ข้อความเล็กๆ สำหรับคุณคนพิเศษ</span> -->
+      <button id="again" type="button">กดส่งความรักอีกครั้ง ♥</button>
+      <!-- <span id="music-hint" class="music-hint" hidden>หากเพลงไม่เล่นอัตโนมัติ แตะหน้าจอหนึ่งครั้งเพื่อเริ่มเพลง</span> -->
+      <audio id="music" autoplay preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="mp3/%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87.mp3" type="audio/mpeg">
+      </audio>
+    </footer>
+  </main>
+  <script>
+    const canvas = document.querySelector("#heart");
+    const context = canvas.getContext("2d");
+    const music = document.querySelector("#music");
+    const musicHint = document.querySelector("#music-hint");
+    const phrases = [
+      "I love you", "我爱你", "愛してる", "사랑해", "Je t'aime", "Ti amo",
+      "Ich liebe dich", "Eu te amo", "Я тебя люблю", "ຂ້ອຍຮັກເຈົ້າ",
+      "ချစ်တယ်", "Seni seviyorum", "Σ' αγαπώ", "Я тебе кохаю",
+      "Jag älskar dig", "Kocham cię", "Minä rakastan sinua", "Miluji tě",
+      "เค้ารักเธอ", "Ik hou van jou"
+    ];
+    const heartPath = createHeartPath();
+    const random = (min, max) => min + Math.random() * (max - min);
+    let particles = [];
+    let startedAt = performance.now();
+    let width = 0;
+    let height = 0;
+    let pixelRatio = 1;
+
+    function createHeartPath() {
+      const path = new Path2D();
+      for (let i = 0; i <= 160; i++) {
+        const t = i / 160 * Math.PI * 2;
+        const x = 16 * Math.pow(Math.sin(t), 3) / 17;
+        const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17;
+        if (i === 0) path.moveTo(x, y);
+        else path.lineTo(x, y);
+      }
+      path.closePath();
+      return path;
+    }
+
+    function insideHeart(x, y) {
+      const xx = x * x + y * y - 1;
+      return xx * xx * xx - x * x * y * y * y <= 0;
+    }
+
+    function resize() {
+      const bounds = canvas.getBoundingClientRect();
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      width = bounds.width;
+      height = bounds.height;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      createParticles();
+    }
+
+    function createParticles() {
+      const scale = Math.min(width, height) * .39;
+      particles = [];
+      for (let y = -.96; y <= .96; y += .055) {
+        for (let x = -.96; x <= .96; x += .055) {
+          if (!insideHeart(x, y) || Math.random() > .34) continue;
+          particles.push({
+            x: width / 2 + x * scale,
+            y: height / 2 - y * scale,
+            phrase: phrases[Math.floor(Math.random() * phrases.length)],
+            size: random(9, 12),
+            alpha: random(.28, .8),
+            phase: random(0, Math.PI * 2),
+            rise: random(0, 34)
+          });
+        }
+      }
+    }
+
+    function draw(now) {
+      context.clearRect(0, 0, width, height);
+      const elapsed = ((now - startedAt) / 1000) % 12;
+      const reveal = Math.min(1, elapsed / 1.6);
+      const pulse = 1 + Math.sin(now / 520) * .018;
+      const scale = Math.min(width, height) * .39 * pulse;
+      const outlineScaleX = Math.min(width, height) * .48 * pulse;
+      const outlineScaleY = Math.min(width, height) * .54 * pulse;
+
+      context.save();
+      context.translate(width / 2, height / 2 - (outlineScaleY - outlineScaleX));
+      context.scale(outlineScaleX, -outlineScaleY);
+      context.shadowColor = "rgba(255, 48, 111, .55)";
+      context.shadowBlur = 28 / outlineScaleX;
+      context.strokeStyle = "rgba(255, 111, 157, .28)";
+      context.lineWidth = 1.4 / outlineScaleX;
+      context.stroke(heartPath);
+      context.restore();
+
+      for (const particle of particles) {
+        const float = Math.sin(now / 900 + particle.phase) * 4;
+        const drift = elapsed > 10 ? Math.min(1, (elapsed - 10) / 2) * particle.rise : 0;
+        const fade = elapsed > 10 ? Math.max(0, 1 - (elapsed - 10) / 2) : 1;
+        context.globalAlpha = particle.alpha * reveal * fade;
+        context.fillStyle = Math.sin(now / 700 + particle.phase) > .92 ? "#fff0f5" : "#ff9bb8";
+        context.font = `${particle.size}px Arial, sans-serif`;
+        context.textAlign = "center";
+        context.fillText(particle.phrase, particle.x, particle.y + float - drift);
+      }
+      context.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    }
+
+    function startMusic() {
+      music.play().then(() => {
+        musicHint.hidden = true;
+        document.removeEventListener("pointerdown", startMusic);
+        document.removeEventListener("keydown", startMusic);
+      }).catch(error => {
+        if (error.name === "NotAllowedError") {
+          musicHint.hidden = false;
+          return;
+        }
+        musicHint.textContent = "โหลดเพลงไม่สำเร็จ กรุณาลองรีเฟรชหน้าเว็บ";
+        musicHint.hidden = false;
+        console.error("Unable to play the audio file.", error);
+      });
+    }
+
+    document.addEventListener("pointerdown", startMusic);
+    document.addEventListener("keydown", startMusic);
+    startMusic();
+
+    document.querySelector("#again").addEventListener("click", () => {
+      startedAt = performance.now();
+      createParticles();
+    });
+    window.addEventListener("resize", resize);
+    resize();
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>
